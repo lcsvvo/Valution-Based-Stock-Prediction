@@ -1,0 +1,48 @@
+{
+  "stage_id": "43_vqcm_ablation",
+  "source_commit": "7266b7741b6e999bc4621fee4ffb70a26c6ba738",
+  "step42_config": "config/42_vqcm_baseline_20261214_final.json",
+  "step42_results": "outputs/42_vqcm_baseline_20261214_final",
+  "groups": {
+    "V": [
+      "low_pbr",
+      "m1"
+    ],
+    "Q": [
+      "revenue_yoy",
+      "operating_margin"
+    ],
+    "C": [
+      "ocf_yield",
+      "fcf_yield"
+    ],
+    "M": [
+      "turnover",
+      "momentum_60d",
+      "volatility"
+    ]
+  },
+  "common_sample": "S9",
+  "step42_reference": {
+    "forecast_digest": {
+      "development_fit": {
+        "E1_EN": "be9e403dbee922ef53206b4110dab3bc44f9dc271ae688436f39ea421405976c",
+        "E1_LGBM": "f7e819af3483f7801d04286537533648fd9c5c8974eecd510d67f819e9396e68"
+      },
+      "development_oof": {
+        "E1_EN": "5aa80d88d0072293b12b9afe94a35ab2bbf344775cefb112b0476f9fb9975dd6",
+        "E1_LGBM": "752c653a7bbe2d38cb18936336de9f962984342933d0a4eee5a21386e255aeec"
+      },
+      "validation": {
+        "E1_EN": "d14efb5f07a94a95378621a9551f66e8bf6e15745c8d525ede507d7220d7be8c",
+        "E1_LGBM": "39346391c1b61be008277b009c506900225445c83b2a5ee5a40d6372d8427661"
+      }
+    },
+    "source_file_sha256": {
+      "outputs/42_vqcm_baseline_20261214_final/run_manifest.json": "5ab6c5b329d2898484823ebc4c6acb75d808b832b3274c26b9a7125fb1c334ca",
+      "outputs/42_vqcm_baseline_20261214_final/predictions/development_fit.parquet": "0a5ec7145143e7222e277fb6859b9261fe673927b317bc657a023d4ff3229289",
+      "outputs/42_vqcm_baseline_20261214_final/predictions/development_oof.parquet": "84eae875104f1f1e83ed6b58f2cf217700ee319e58320b70128a048cc5db0074",
+      "outputs/42_vqcm_baseline_20261214_final/predictions/validation.parquet": "df50deede02878a6e09a3e50b7dbf95d9a9954ecff19639738603df0c1fd2325"
+    }
+  }
+}

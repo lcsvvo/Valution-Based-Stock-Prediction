@@ -1,0 +1,21 @@
+{
+  "development": [2014, 2023],
+  "evaluation": [2024, 2026],
+  "window_quarters": 20,
+  "min_common_yoy": 12,
+  "min_peers": 5,
+  "top_peers": 10,
+  "financial_rank_weight": 0.5,
+  "market_windows": [20, 60, 120],
+  "beta_window": 252,
+  "beta_min_pairs": 180,
+  "industry_extra_lag_days": 30,
+  "economic_periods": {
+    "2014–2017": "pre_covid",
+    "2018–2019": "us_china_trade_dispute",
+    "2020–2020": "covid_shock_and_rebound",
+    "2021–2021": "reopening_and_liquidity",
+    "2022–2023": "tightening_and_market_correction",
+    "2024–2026": "final_evaluation"
+  }
+}

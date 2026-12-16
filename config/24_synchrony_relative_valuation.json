@@ -1,0 +1,31 @@
+{
+  "base_main": "821784ed9707e38c708b11cb0a0068d40e1b448f",
+  "development_years": [
+    2014,
+    2021
+  ],
+  "validation_years": [
+    2022,
+    2023
+  ],
+  "holdout_first_year": 2024,
+  "window_quarters": 20,
+  "min_common_yoy": 12,
+  "min_peers": 5,
+  "top_peers": 10,
+  "revenue_weight": 0.5,
+  "financial_rank_weight": 0.5,
+  "growth_calendar": "previous_calendar_quarter",
+  "leverage_review_threshold": 2,
+  "discount_quantiles": 5,
+  "primary_horizon_sessions": 60,
+  "secondary_horizon_sessions": [
+    20,
+    120
+  ],
+  "bootstrap_reps": 1999,
+  "bootstrap_seed": 242419,
+  "minimum_evaluation_months": 12,
+  "hypothesis_adjustment": "holm",
+  "performance_state": "awaiting_team_and_supervisor_agreement"
+}

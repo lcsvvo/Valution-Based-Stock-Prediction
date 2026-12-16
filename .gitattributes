@@ -1,0 +1,2 @@
+* text=auto eol=lf
+config/45_final_oos_backtest*.json text eol=lf

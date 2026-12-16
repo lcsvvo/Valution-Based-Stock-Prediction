@@ -1,0 +1,18 @@
+{
+  "stage_id": "44_vqm_weight_optimization",
+  "source_commit": "516cd23bd04d1dd9ae6e358f7785dac25bd3b207",
+  "step43_config": "config/43_vqcm_ablation.json",
+  "step43_results": "outputs/43_vqcm_ablation",
+  "common_sample": "S9",
+  "maximum_sample": "MAX_VQM",
+  "group_order": ["V", "Q", "M"],
+  "grid_units": 10,
+  "selection_order": ["oof_rank_ic_desc", "oof_icir_desc", "squared_distance_to_variable_equal_asc", "v_q_m_ascending"],
+  "two_stage": {
+    "low_volatility_quintile": 1,
+    "final_divisor": 5,
+    "minimum_if_stage_one_nonempty": 1,
+    "ties": "score_desc_then_code_isin_listing_date_asc",
+    "return_aggregation": "pool_observed_selected_securities_within_month_then_equal_weight_months"
+  }
+}

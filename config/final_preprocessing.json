@@ -1,0 +1,20 @@
+{
+  "rule_version": "2026-12-10-v1",
+  "base_main": "c2d032f065f12a63cfdd1c97238c3b45af9f17c8",
+  "development": [
+    2014,
+    2023
+  ],
+  "evaluation": [
+    2024,
+    2026
+  ],
+  "currency": "KRW",
+  "quarterly_extreme_source": "outputs/03_financial_preprocessing/tables/preprocessing_rules.csv",
+  "issuer_validation": "matched_dated_security_spell_and_official_evidence",
+  "filing_validation": "latest_known_period_then_receipt_validate_same_scope",
+  "provider_fields": "comparison_or_signal_only",
+  "returns": "verified_adjusted_price_only; cash_total_requires_confirmed_ex_date_and_coverage",
+  "missing_policy": "preserve_null_and_reason",
+  "ttm": "four_adjacent_verified_equal_length_quarter_flows_same_definition_and_scope"
+}
