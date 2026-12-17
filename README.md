@@ -120,8 +120,8 @@ flowchart LR
 - 편도 0.15%의 전체 S9 사후 비교에서 VQM − QM 월 순수익률은 +0.90%p, 95% 구간 [−0.48, +3.02]%p, Holm p=0.88
 
 <p align="center">
-  <img src="docs/images/backtest-strategy-comparison.png" alt="모의투자 전략 5개의 최종 평가자산과 비용 반영 누적수익률 비교. 변수 균등 VQM의 누적수익률이 73.6%로 가장 높음" width="680">
-  <br><sub>2024년 2월–2026년 11월, 편도 거래비용 0.15%. A 저PBR, B 저변동성, C 균등 VQM, D 가중 VQM, E 저변동성 집단 내 VM.</sub>
+  <img src="docs/images/backtest-nav.png" alt="전략 5개와 KOSPI 가격지수의 일별 순자산 추이 비교" width="680">
+  <br><sub>2024년 2월–2026년 11월, 초기자금 1억 원, 편도 거래비용 0.15%. 점선은 KOSPI 가격지수를 초기자금에 맞춰 환산한 비교 기준.</sub>
 </p>
 
 ## Limitations
