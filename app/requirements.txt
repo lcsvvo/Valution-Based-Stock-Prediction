@@ -1,0 +1,6 @@
+streamlit==1.68.0
+plotly==6.9.0
+Pillow==13.0.0
+requests==2.34.2
+feedparser==6.0.14
+google-genai==2.34.0

@@ -99,6 +99,11 @@ flowchart LR
 | 할인 기업 공통 후보군, VQM − V | ΔIC +0.0814, 95% 구간 [+0.0451, +0.1151], Holm p=0.00084 | 할인 기업 내 Q와 M을 더했을 때 순위 예측력 개선 |
 | 전체 S9의 선정 종목 | 업종 대비 할인 비율 QM 59.81%, VQM 99.94% | 가치 변수가 할인 기업 선별에 기여 |
 
+<p align="center">
+  <img src="docs/images/rank-ic-intervals.png" alt="전체 S9에서 QM에 가치 지표를 더한 세 사양의 Rank IC 차이. 내부 검증과 독립 평가의 95% 구간이 모두 0을 포함" width="680">
+  <br><sub>STEP 46 전체 S9의 월평균 ΔRank IC와 95% 블록 부트스트랩 구간. 내부 검증 2022–2023년, 독립 평가 2024–2026년.</sub>
+</p>
+
 ### Backtest
 
 | 2024년 2월–2026년 11월 | 편도 비용 | 순누적수익률 | Sharpe | 최대낙폭 |
@@ -110,6 +115,11 @@ flowchart LR
 - 두 비용 조건에서 VQM은 고정 전략 5개 중 누적수익률 1위, KOSPI 가격지수 수익률에는 미달
 - 편도 0.15%의 전체 S9 사후 비교에서 VQM − QM 월 순수익률은 +0.90%p, 95% 구간 [−0.48, +3.02]%p, Holm p=0.88
 - 결과 근거는 발표 대본 및 원본 STEP 39, STEP 41–47 실행 기록. 비용 정정은 원본 #144, #146에 해당
+
+<p align="center">
+  <img src="docs/images/backtest-strategy-comparison.png" alt="편도 거래비용 0.15%에서 고정 전략 5개의 최종 자산과 누적수익률. 변수 균등 VQM의 순누적수익률이 가장 높음" width="680">
+  <br><sub>STEP 45, 2024년 2월–2026년 11월, 편도 비용 0.15%. A 저PBR, B 저변동성, C 변수 균등 VQM, D 가중 VQM, E 저변동성 집단 내 VM.</sub>
+</p>
 
 ## Limitations
 
