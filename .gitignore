@@ -20,6 +20,13 @@ assets/
 *.sqlite*
 *.db
 *.csv
+!/outputs/
+/outputs/**
+!/outputs/investment_results/
+!/outputs/investment_results/final_oos_backtest/
+!/outputs/investment_results/final_oos_backtest/tables/
+!/outputs/investment_results/final_oos_backtest/tables/oos_prediction_performance.csv
+!/outputs/investment_results/final_oos_backtest/tables/final_portfolio_performance.csv
 *.tsv
 *.parquet
 *.feather
