@@ -100,6 +100,7 @@ flowchart LR
 
 - Rank IC는 월말 점수 순위와 이후 60거래일 시장조정수익률 순위의 월별 Spearman 상관 평균
 - 변수 균등 VQM의 독립 평가 Rank IC **0.1251**, 유효 31개월
+- [독립 평가 모형별·시장별 집계표](outputs/investment_results/final_oos_backtest/tables/oos_prediction_performance.csv)
 - 동일 기간 사후 비교의 95% 구간은 3개월 블록 부트스트랩, p값은 Holm 보정 적용
 
 | 비교 | 결과 | 해석 |
@@ -117,6 +118,7 @@ flowchart LR
 | KOSPI 가격지수 | 해당 없음 | +84.76% | 0.78 | −48.5% |
 
 - 두 비용 조건에서 VQM은 고정 전략 5개 중 누적수익률 1위, KOSPI 가격지수 수익률에는 미달
+- [편도 0.15% 기준 전략 5개 백테스트 집계표](outputs/investment_results/final_oos_backtest/tables/final_portfolio_performance.csv)
 - 편도 0.15%의 전체 S9 사후 비교에서 VQM − QM 월 순수익률은 +0.90%p, 95% 구간 [−0.48, +3.02]%p, Holm p=0.88
 
 <p align="center">
@@ -140,6 +142,7 @@ flowchart LR
 ├── config/    모형 비교와 독립 평가 설정
 ├── app/       기업 평가와 고정 전략 비교 Streamlit 앱
 ├── tests/     가상 입력 기반 핵심 검증
+├── outputs/   독립 평가와 백테스트 집계표
 └── docs/      입력 조건과 실행 방법
 ```
 
