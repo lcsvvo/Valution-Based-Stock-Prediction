@@ -1,0 +1,20 @@
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+duckdb==2.0.1
+scipy==1.17.1
+matplotlib==3.11.2
+scikit-learn>=1.8,<2
+lightgbm>=4.6,<5,!=4.7.0; sys_platform == "win32"
+lightgbm>=4.6,<5; sys_platform != "win32"
+threadpoolctl>=3.6,<4
+openpyxl==3.1.5
+xlsxwriter==3.2.5
+lxml==6.2.1
+Pillow>=12,<14
+requests>=2.32,<3
+psutil>=7,<8
+python-dotenv>=1,<2
+OpenDartReader>=0.2.3,<1
+financetoolkit>=2.4.4,<3
+pytest>=8,<10

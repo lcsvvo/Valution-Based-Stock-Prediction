@@ -1,0 +1,425 @@
+{
+  "stage_id": "41_vqcm_feature_selection_20261214_final",
+  "source_commit": "e69a35431309b18090d04889d094b15cb451eb04",
+  "inputs": {
+    "panel": "data/processed/39_vqcm_panel/20261214_final/vqcm_panel.parquet",
+    "panel_sha256": "0afc163a4a6140853edaefd185cfe3709c945e83a1690898ef579c58c424c199",
+    "panel_rows": 346698,
+    "panel_columns": 357,
+    "panel_version": "20261214_final",
+    "roa": "data/processed/financial_metrics_three_month/primary_lag_le_6m.parquet",
+    "turnover": "data/processed/36_delisted_dart_api_recovery/development/year={year}/month_panel.parquet",
+    "regimes": "outputs/vqm_regime_analysis/tables/month_end_regimes.csv",
+    "prior_low_pbr": "outputs/vqm_value_trap_analysis/tables/low_pbr_comparison.csv",
+    "prior_low_pbr_regime": "outputs/vqm_value_trap_analysis/tables/regime_combination_effects.csv"
+  },
+  "splits": {
+    "development": [
+      "2014-01-01",
+      "2022-01-01"
+    ],
+    "internal_validation": [
+      "2022-01-01",
+      "2024-01-01"
+    ]
+  },
+  "sealed_oos": [
+    "2024-01-01",
+    "2027-01-01"
+  ],
+  "label": {
+    "column": "label_h60_market_adjusted_return",
+    "status": "observed",
+    "entry_status": "verified",
+    "description": "STEP 34의 60거래일 종목수익률 − 해당 시장수익률. 실제 관측의 진입·종료일은 같은 분할 안으로 제한. 별도 확정일이 있는 경우 해당 시점도 제한"
+  },
+  "minimum_securities": 20,
+  "newey_west_lags": 2,
+  "high_correlation": {
+    "spearman_threshold": 0.8,
+    "minimum_share_of_months": 0.5
+  },
+  "pearson_sensitivity": {
+    "development_clip_quantiles": [
+      0.01,
+      0.99
+    ],
+    "largest_training_method_gaps": 5
+  },
+  "comparison_pairs": [
+    [
+      "low_pbr",
+      "m1"
+    ],
+    [
+      "low_pbr",
+      "ocf_yield"
+    ],
+    [
+      "low_pbr",
+      "fcf_yield"
+    ],
+    [
+      "roe",
+      "roa"
+    ],
+    [
+      "roe",
+      "operating_margin"
+    ],
+    [
+      "roa",
+      "operating_margin"
+    ],
+    [
+      "roe",
+      "ocf_sales"
+    ],
+    [
+      "operating_margin",
+      "ocf_sales"
+    ],
+    [
+      "ocf_yield",
+      "fcf_yield"
+    ],
+    [
+      "ocf_yield",
+      "ocf_sales"
+    ],
+    [
+      "ocf_sales",
+      "fcf_yield"
+    ],
+    [
+      "turnover",
+      "volatility"
+    ],
+    [
+      "momentum_20d",
+      "momentum_60d"
+    ],
+    [
+      "momentum_60d",
+      "momentum_120d"
+    ],
+    [
+      "momentum_120d",
+      "momentum_long"
+    ]
+  ],
+  "missing_policy": "유한한 신호일 PIT 관측만 사용. 결측 대체 없음. 상관은 쌍별 공통 관측, 평가에는 가용·정보군·전체·고상관 쌍 공통 표본 병기",
+  "features": {
+    "low_pbr": {
+      "group": "V",
+      "name": "저PBR",
+      "column": "v_pbr_krx",
+      "source": "STEP 39 / STEP 36",
+      "direction": -1,
+      "formula": "−(KRX 종가 / 주당순자산), 원 PBR은 양수",
+      "unit": "배",
+      "timing": "시장 월말 신호일",
+      "prior_match": "PR #116·#117·#125와 동일"
+    },
+    "m1": {
+      "group": "V",
+      "name": "M1 업종 상대가치",
+      "column": "v_peer_ind_krx",
+      "source": "STEP 39 / 20261214_final",
+      "direction": 1,
+      "formula": "1 − 종목 KRX PBR / 업종 피어 KRX PBR 중앙값",
+      "unit": "비율",
+      "timing": "시장 월말 신호일, 당시 적용된 업종·피어",
+      "prior_match": "PR #128의 KRX M1, PR #125와 표본 차이"
+    },
+    "revenue_yoy": {
+      "group": "Q",
+      "name": "매출액 YoY",
+      "column": "q_rev_yoy",
+      "source": "STEP 39 / STEP 30·36·38",
+      "direction": 1,
+      "formula": "분기 매출 / 전년 동분기 매출 − 1",
+      "unit": "비율",
+      "timing": "실제 공시 기반 가용일, 결산일 최대 6개월",
+      "prior_match": "PR #117과 경제적 정의 동일, 복구 입력 포함"
+    },
+    "roe": {
+      "group": "Q",
+      "name": "ROE",
+      "column": "q_roe",
+      "source": "STEP 39 / STEP 30·31·32·36·38",
+      "direction": 1,
+      "formula": "귀속 순이익 TTM / 평균 귀속 자기자본",
+      "unit": "비율",
+      "timing": "실제 공시 기반 가용일, 결산일 최대 6개월",
+      "prior_match": "PR #117과 경제적 정의 동일, 복구 입력 포함"
+    },
+    "roa": {
+      "group": "Q",
+      "name": "영업 ROA",
+      "column": "roa_operating_ttm_review",
+      "source": "STEP 30·32 / 확정 시점 검증 보완 패널",
+      "direction": 1,
+      "formula": "영업이익 TTM / 당기·전년 동기 평균 총자산",
+      "unit": "비율",
+      "timing": "공식 접수·회계 범위·법인 일치, 실제 가용일 및 결산일 최대 6개월",
+      "prior_match": "STEP 30·32의 영업 ROA. 순이익 ROA와 분자 차이"
+    },
+    "debt_to_equity": {
+      "group": "Q",
+      "name": "부채비율",
+      "column": "q_debt_eq",
+      "source": "STEP 39 / STEP 30·32·36·38",
+      "direction": 1,
+      "formula": "총부채 / 양수 총자본",
+      "unit": "비율",
+      "timing": "실제 공시 기반 가용일, 결산일 최대 6개월",
+      "prior_match": "PR #117의 원래 변수 방향; 저부채 격차는 별도 표기"
+    },
+    "operating_margin": {
+      "group": "Q",
+      "name": "분기 영업이익률",
+      "column": "q_opm_q",
+      "source": "STEP 39 / STEP 30",
+      "direction": 1,
+      "formula": "분기 단독 영업이익 / 양수 분기 단독 매출",
+      "unit": "비율",
+      "timing": "실제 공시 기반 가용일, 결산일 최대 6개월",
+      "prior_match": "STEP 30의 분기 단독 정의"
+    },
+    "ocf_yield": {
+      "group": "C",
+      "name": "OCF 수익률",
+      "column": "c_ocf_yield",
+      "source": "STEP 39 / STEP 30 현금흐름 검증",
+      "direction": 1,
+      "formula": "영업현금흐름 TTM / 신호일 양수 시가총액",
+      "unit": "비율",
+      "timing": "실제 공시 및 TTM 구성 자료 가용일, 결산일 최대 6개월",
+      "prior_match": "STEP 30 검증 현금흐름과 동일"
+    },
+    "ocf_sales": {
+      "group": "C",
+      "name": "OCF/매출",
+      "column": "c_ocf_sales",
+      "source": "STEP 39 / STEP 30 현금흐름 검증",
+      "direction": 1,
+      "formula": "영업현금흐름 TTM / 0이 아닌 매출 TTM",
+      "unit": "비율",
+      "timing": "실제 공시 및 TTM 구성 자료 가용일, 결산일 최대 6개월",
+      "prior_match": "STEP 30 검증 현금흐름과 동일"
+    },
+    "fcf_yield": {
+      "group": "C",
+      "name": "FCF 수익률",
+      "column": "c_fcf_yield",
+      "source": "STEP 39 / STEP 30 현금흐름 검증",
+      "direction": 1,
+      "formula": "(영업현금흐름 TTM − 유형·무형자산 취득지출 TTM) / 신호일 양수 시가총액",
+      "unit": "비율",
+      "timing": "실제 공시 및 TTM·CAPEX 구성 자료 가용일, 결산일 최대 6개월",
+      "prior_match": "STEP 30 검증 FCF와 동일"
+    },
+    "turnover": {
+      "group": "M",
+      "name": "거래회전율",
+      "column": "turnover_ratio",
+      "source": "STEP 36",
+      "direction": 1,
+      "formula": "신호일 거래량 / 양수 상장주식 수",
+      "unit": "비율",
+      "timing": "같은 신호일·증권·상장구간, 산식 대조",
+      "prior_match": "PR #117과 동일"
+    },
+    "momentum_20d": {
+      "group": "M",
+      "name": "20일 모멘텀",
+      "column": "mkt_mom20",
+      "source": "STEP 39 / STEP 36",
+      "direction": 1,
+      "formula": "최근 20거래일 조정 가격수익률 복리 누적",
+      "unit": "비율",
+      "timing": "신호일까지의 거래일",
+      "prior_match": "STEP 36과 동일"
+    },
+    "momentum_60d": {
+      "group": "M",
+      "name": "60일 모멘텀",
+      "column": "mkt_mom60",
+      "source": "STEP 39 / STEP 36",
+      "direction": 1,
+      "formula": "최근 60거래일 조정 가격수익률 복리 누적",
+      "unit": "비율",
+      "timing": "신호일까지의 거래일",
+      "prior_match": "PR #117과 동일"
+    },
+    "momentum_120d": {
+      "group": "M",
+      "name": "120일 모멘텀",
+      "column": "mkt_mom120",
+      "source": "STEP 39 / STEP 36",
+      "direction": 1,
+      "formula": "최근 120거래일 조정 가격수익률 복리 누적",
+      "unit": "비율",
+      "timing": "신호일까지의 거래일",
+      "prior_match": "STEP 36과 동일"
+    },
+    "momentum_long": {
+      "group": "M",
+      "name": "장기 모멘텀",
+      "column": "mkt_mom252_skip20",
+      "source": "STEP 39 / STEP 30·34",
+      "direction": 1,
+      "formula": "252거래일 창 중 최근 20거래일을 제외한 232개 조정 가격수익률 복리 누적",
+      "unit": "비율",
+      "timing": "신호일보다 20거래일 앞서 창 종료",
+      "prior_match": "STEP 39 원 정의"
+    },
+    "volatility": {
+      "group": "M",
+      "name": "60일 변동성",
+      "column": "mkt_vol60",
+      "source": "STEP 39 / STEP 30·34",
+      "direction": 1,
+      "formula": "신호일 포함 연속 60거래일의 일별 가격수익률 표본 표준편차",
+      "unit": "일간 비율",
+      "timing": "신호일까지의 거래일",
+      "prior_match": "STEP 39 원 정의, 연율화 없음"
+    }
+  },
+  "selection": {
+    "basis": "2014~2021년 PIT 확보율과 경제적 개념, 동일 표본 및 조건부·부분 Rank IC를 종합. 내부 검증은 안정성 확인에 사용. 후보 수, 상관 또는 유의성으로 자동 선별하지 않음",
+    "balanced": {
+      "V": [
+        "low_pbr",
+        "m1"
+      ],
+      "Q": [
+        "revenue_yoy",
+        "operating_margin"
+      ],
+      "C": [
+        "ocf_yield",
+        "fcf_yield"
+      ],
+      "M": [
+        "turnover",
+        "momentum_60d"
+      ]
+    },
+    "decisions": {
+      "low_pbr": {
+        "status": "core",
+        "reason": "학습 확보율 96.5%, 단일 Rank IC +0.098. 월별 시장별 저PBR 표본과 절대가치 기준을 정의",
+        "next_check": "저PBR·M1 단독 및 결합을 동일 표본에서 대조"
+      },
+      "m1": {
+        "status": "core",
+        "reason": "저PBR과 학습 Spearman 0.863. 공통 표본의 학습 IC는 M1 +0.101, 저PBR +0.097. 업종 상대가치를 다루므로 결합 실험용 유지",
+        "next_check": "저PBR 이후 기여도와 업종 효과 분리"
+      },
+      "revenue_yoy": {
+        "status": "core",
+        "reason": "학습 확보율 92.5%. 저PBR 내부 +0.027, 가치 통제 후 +0.031로 성장성 정보를 보완",
+        "next_check": "하락장과 고성장·감소 구간을 나눠 안정성 비교"
+      },
+      "roe": {
+        "status": "redundant",
+        "reason": "영업 ROA와 학습 Spearman 0.809. 공통 표본 학습 IC는 ROE +0.004, 영업 ROA +0.011로 수익성 교체 비교에 사용",
+        "next_check": "귀속 수익성과 자본구조 효과가 별도로 기여하는지 확인"
+      },
+      "roa": {
+        "status": "extension",
+        "reason": "영업이익률과 학습 Spearman 0.730. 공통 표본 학습 IC +0.016 대 영업이익률 +0.031, 확보율 69.5% 대 83.4%. 별도 원천 계보의 한계가 있어 대체 실험으로 유지",
+        "next_check": "영업이익률 대체 및 ROE 보유 시 추가 효과 비교"
+      },
+      "debt_to_equity": {
+        "status": "extension",
+        "reason": "학습 확보율 89.0%, 단일 IC −0.013, 가치 통제 후 −0.009. 재무위험의 신호 안정성을 추가 확인",
+        "next_check": "부채비율 꼬리와 가치 함정 상호작용을 별도 검증"
+      },
+      "operating_margin": {
+        "status": "core",
+        "reason": "학습 단일 IC +0.038, 가치 통제 후 +0.054. 영업 ROA 공통 표본 +0.031 대 +0.016. 저PBR 학습 상하위 분위 격차는 −0.45%p",
+        "next_check": "양의 IC와 저PBR 내부 음의 분위 격차가 공존하는 이유 확인"
+      },
+      "ocf_yield": {
+        "status": "core",
+        "reason": "학습 확보율 82.6%. FCF 공통 표본의 학습 IC는 OCF +0.058, FCF +0.034. 현금창출의 시가 대비 신호로 유지",
+        "next_check": "M1·저PBR 및 FCF에 더해지는 기여를 같은 표본에서 비교"
+      },
+      "ocf_sales": {
+        "status": "extension",
+        "reason": "현금전환 정보를 측정. OCF Yield와 학습 Spearman 0.724, 공통 표본 학습 IC는 OCF/매출 +0.029, OCF Yield +0.055",
+        "next_check": "영업이익률과 고정 표본에서 현금전환 정보의 추가 효과 비교"
+      },
+      "fcf_yield": {
+        "status": "core",
+        "reason": "학습 확보율 58.3%, OCF Yield와 Spearman 0.697. 저PBR 공통 표본 학습 IC +0.041 대 OCF Yield +0.030. CAPEX 정보와 완전관측 손실을 함께 검증",
+        "next_check": "OCF 공통 표본·CAPEX 결측 표본에서 재검증하고 FCF 제거 사양 병기"
+      },
+      "turnover": {
+        "status": "core",
+        "reason": "학습 확보율 100%, 원래 방향의 단일 IC −0.105, 가치 통제 후 −0.074. 낮은 거래회전율 쪽이 평균적으로 유리",
+        "next_check": "선형·비선형 표현과 시장 국면별 효과 비교"
+      },
+      "momentum_20d": {
+        "status": "extension",
+        "reason": "학습 확보율 95.4%. 60일 공통 표본 학습 IC −0.041 대 −0.052. 단기 반전 대체 후보",
+        "next_check": "60일과 대체·결합 시 단기 반전 효과 비교"
+      },
+      "momentum_60d": {
+        "status": "core",
+        "reason": "120일 공통 표본 학습 IC −0.059 대 −0.055, 가용률 89.9% 대 83.2%. 가치 통제 후 −0.047",
+        "next_check": "KOSPI·KOSDAQ의 방향 차이와 다른 창의 교체 실험"
+      },
+      "momentum_120d": {
+        "status": "extension",
+        "reason": "검증 가용 표본 IC −0.064가 60일 −0.056보다 강하나 학습 공통 표본과 확보율은 60일이 우세",
+        "next_check": "60일 대체와 시장별 탄력 확인"
+      },
+      "momentum_long": {
+        "status": "extension",
+        "reason": "120일과 학습 Spearman 0.520. 저PBR 학습 IC −0.002, 가치 통제 후 −0.015로 장기 창의 추가 효과는 확장 실험 대상",
+        "next_check": "최근 20일 제외 창이 단기 반전 지표와 상호 보완하는지 확인"
+      },
+      "volatility": {
+        "status": "core",
+        "reason": "거래회전율과 학습 Spearman 0.604. 원래 방향의 단일 IC −0.097, 가치 통제 후 −0.071. 낮은 변동성 쪽이 평균적으로 유리",
+        "next_check": "거래회전율과 각각 제거한 실험 및 둘의 비선형 효과 비교"
+      }
+    }
+  },
+  "exclude_spac": true,
+  "final_review": {
+    "published_config": "config/41_vqcm_feature_selection.json",
+    "published_step42_coverage": "outputs/42_vqcm_baseline/tables/delisted_sample_coverage.csv",
+    "rim_config": "config/42_vqcm_baseline_20261214_final.json",
+    "recommended_features": [
+      "low_pbr",
+      "m1",
+      "revenue_yoy",
+      "operating_margin",
+      "ocf_yield",
+      "fcf_yield",
+      "turnover",
+      "momentum_60d",
+      "volatility"
+    ],
+    "comparison_features": [
+      "low_pbr",
+      "m1",
+      "revenue_yoy",
+      "operating_margin",
+      "ocf_yield",
+      "turnover",
+      "momentum_60d",
+      "volatility"
+    ],
+    "rim_decision": {
+      "status": "extension",
+      "reason": "학습 저PBR·M1과 Spearman 0.190·0.135, ROE와 0.841. 저PBR 내부 IC는 학습 −0.003, 검증 +0.042이고 가치 통제 후 +0.024·+0.066. 증빙과 완전관측 손실을 함께 고려해 확장 사양으로 유지",
+      "next_check": "기존 9개와 RIM 포함 10개를 동일 표본에서 대조"
+    }
+  }
+}

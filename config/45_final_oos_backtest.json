@@ -1,0 +1,67 @@
+{
+  "stage_id": "45_final_oos_backtest",
+  "source_commit": "23a985db960cfcf496f7cd94e753173533e88f0f",
+  "step44_results": "outputs/44_vqm_weight_optimization",
+  "step44_config": "config/44_vqm_weight_optimization.json",
+  "panel": {
+    "path": "data/processed/39_vqcm_panel/20261214_final/vqcm_panel.parquet",
+    "rows": 346698,
+    "columns": 357,
+    "sha256": "0afc163a4a6140853edaefd185cfe3709c945e83a1690898ef579c58c424c199"
+  },
+  "oos_start": "2024-01-01",
+  "last_evaluation_rule": "last_observed_session_with_both_market_indices_and_equity_quotes",
+  "sample": "STEP44_S9",
+  "security_types": ["common_stock"],
+  "markets": ["KOSPI", "KOSDAQ"],
+  "feature_groups": {
+    "V": ["low_pbr", "m1"],
+    "Q": ["revenue_yoy", "operating_margin"],
+    "M": ["turnover", "momentum_60d", "volatility"]
+  },
+  "signal_directions": {
+    "low_pbr": 1, "m1": 1, "revenue_yoy": 1, "operating_margin": 1,
+    "turnover": -1, "momentum_60d": -1, "volatility": -1
+  },
+  "models": {
+    "A": {"score": "LOW_PBR"},
+    "B": {"score": "LOW_VOL", "role": "primary_rank_model"},
+    "C": {"score": "VQM_VE", "weights": ["2/7", "2/7", "3/7"]},
+    "D": {"score": "G_3_2_5", "weights": ["3/10", "1/5", "1/2"]},
+    "E": {"score": "VM", "weights": ["2/5", "0", "3/5"], "scope": "low_volatility"}
+  },
+  "formation": {
+    "schedule": "observed_market_month_end",
+    "stage_one": "STEP43_full_eligible_market_month_low_volatility_quintile_1",
+    "final_divisor": 5,
+    "minimum_if_stage_one_nonempty": 1,
+    "ties": "score_desc_then_code_isin_listing_date_spell_asc",
+    "return_aggregation": "STEP44_pool_observed_selected_securities_within_month_then_equal_weight_months"
+  },
+  "execution": {
+    "initial_krw": 100000000,
+    "price": "next_exchange_session_raw_close",
+    "price_reference": "src/paper_investment/README.md and STEP77 next-close labels",
+    "order_lifetime": "execution_session_only_except_verified_liquidation",
+    "size": "equal_target_krw_integer_shares_sells_first_scale_buys_to_unborrowed_cash",
+    "commission_each_side": "0.0015",
+    "cost_reference": "Professor-recommended project rule: 0.15% on each buy and sell (amended from the STEP45 0.25% fallback; models and formation unchanged)",
+    "positive_volume_required": true,
+    "suspended": "no_fills_last_verified_mark_then_reassess_at_next_scheduled_rebalance",
+    "delisted": "verified_liquidation_first_eligible_close_verified_cash_only_at_settlement",
+    "unknown_entitlement": "carry_last_reliable_mark_as_unresolved_and_report_zero_recovery_sensitivity",
+    "corporate_actions": "apply_verified_share_ratios_and_cash_payments_once_at_effective_dates",
+    "pre_cost_counterfactual": "same_fills_net_asset_plus_cumulative_cost",
+    "end": "mark_open_positions_no_forced_sale"
+  },
+  "reporting": {
+    "primary_benchmark": "KOSPI_price_index",
+    "secondary_benchmarks": ["KOSDAQ_price_index", "calendar_month_reset_50_50_price_indices"],
+    "annual_sessions": 252,
+    "risk_free_rate": 0,
+    "turnover": "(buy_notional_plus_sell_notional)/(2*pre_trade_nav)",
+    "alpha_comparisons": [["D", "A"], ["D", "B"], ["D", "C"]],
+    "bootstrap_block_months": 3,
+    "newey_west_lags": 2
+  }
+}

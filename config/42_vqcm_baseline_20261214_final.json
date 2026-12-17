@@ -1,0 +1,199 @@
+{
+  "stage_id": "42_vqcm_baseline_20261214_final",
+  "source_commit": "e695552ab007965941a2cbacabd7f4f3e20698d5",
+  "step41_config": "config/41_vqcm_feature_selection_20261214_final.json",
+  "panel": {
+    "path": "data/processed/39_vqcm_panel/20261214_final/vqcm_panel.parquet",
+    "sha256": "0afc163a4a6140853edaefd185cfe3709c945e83a1690898ef579c58c424c199"
+  },
+  "panel_shape": [346698, 357],
+  "features_9": [
+    "low_pbr",
+    "m1",
+    "revenue_yoy",
+    "operating_margin",
+    "ocf_yield",
+    "fcf_yield",
+    "turnover",
+    "momentum_60d",
+    "volatility"
+  ],
+  "features_8": [
+    "low_pbr", "m1", "revenue_yoy", "operating_margin",
+    "ocf_yield", "turnover", "momentum_60d", "volatility"
+  ],
+  "features_10": [
+    "low_pbr",
+    "m1",
+    "rim",
+    "revenue_yoy",
+    "operating_margin",
+    "ocf_yield",
+    "fcf_yield",
+    "turnover",
+    "momentum_60d",
+    "volatility"
+  ],
+  "rim": {
+    "column": "v_rim_nogrowth",
+    "extension_columns": [
+      "v_rim_persist",
+      "v_rim_growth"
+    ],
+    "version": "STEP 31 및 STEP 39 20261214_final의 공시 시점별 RIM 증빙",
+    "production_commit": "06b678f0686280a3af817abac4df43cec2346f26",
+    "formula": "(max(0, BPS × ROE / Ke) − 신호일 종가) / 신호일 종가",
+    "inputs": {
+      "rim": "data/processed/31_rim_inputs/ep_recovery/rim_valuation_monthly.parquet",
+      "erp": "data/processed/31_rim_inputs/ep_recovery/erp_monthly.parquet",
+      "bps": "data/processed/31_rim_inputs/bps_monthly.parquet",
+      "beta": "data/processed/31_rim_inputs/beta_monthly.parquet",
+      "step37": "data/processed/37_relative_valuation_rim_validation/rim_supplement_monthly.parquet",
+      "rf": "data/processed/ecos/risk_free_rate_daily.csv",
+      "exits": "outputs/33_survivorship_bias_recovery/tables/episode_checks.csv"
+    },
+    "sha256": {
+      "rim": "9566a163050812db48a04b5808670a690ac99f6ae1fc598317e33ad29c3e4554",
+      "erp": "6f114c8487ffe2db202f2017a7913ea42e510c0e0ad76e7bbf63b55619349833",
+      "bps": "2f2b657e696dec6a7864539cd05be6bbc1bdc9280db1552cd0cea91dbf7137da",
+      "beta": "24e288b7c575e212f053dac3b32fb0f39438e705a6e20a5eafe6d03afa771842",
+      "step37": "bcd36180e27fe34c94ce209765b633142d761533dcba08b3dea7e30c4389c74d",
+      "rf": "c072fc2e358ba19e7c3b1a1f59658a65c9d5828a001409164cf716df7b63e6ee",
+      "exits": "b86fee1ecd62572d92e18e6ab29f8a9044e3a8d74ab1dcea5b30011916eccd88"
+    },
+    "filing_bps_sources": [
+      "dart_verified",
+      "dart_supplement",
+      "filing_net_treasury",
+      "filing_listed"
+    ],
+    "accounting_partition": "data/processed/30_integrated_financial_features/opendart_statement_scope_final/development/year={year}/valuation_pit_panel.parquet",
+    "release_evidence": {
+      "delisted": {
+        "path": "data/processed/39_vqcm_panel/20261214_delisted_rim/delisted_rim_evidence.parquet",
+        "sha256": "508afb32943190f4b3d7ea4bbb050c62c672780b82e2a6294119a60cd7d34f56"
+      },
+      "corrected": {
+        "path": "data/processed/39_vqcm_panel/20261214_final/rim_correction_evidence.parquet",
+        "sha256": "5d3ff8b9cb081129b0edc227404ed2e7c636ec328692966342431fc710e7b119"
+      }
+    }
+  },
+  "label": {
+    "column": "label_h60_market_adjusted_return",
+    "status": "observed",
+    "entry_status": "verified"
+  },
+  "splits": {
+    "development": [
+      "2014-01-01",
+      "2022-01-01"
+    ],
+    "internal_validation": [
+      "2022-01-01",
+      "2024-01-01"
+    ]
+  },
+  "sealed_oos": [
+    "2024-01-01",
+    "2027-01-01"
+  ],
+  "fold_validation_years": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "sample_conditions": {
+    "S8": "FCF Yield를 제외한 8개 완전관측",
+    "S9": "STEP 41 핵심 9개 완전관측",
+    "S10": "핵심 9개와 PIT 증빙을 통과한 무성장 RIM 완전관측",
+    "SG": "F10 후보 중 V·Q·C·M 각 정보군에서 시점 적격 변수 하나 이상"
+  },
+  "final_design": {
+    "published_config": "config/42_vqcm_baseline.json",
+    "published_validation": "outputs/42_vqcm_baseline/predictions/validation_predictions.parquet",
+    "step41_coverage": "outputs/41_vqcm_feature_selection_20261214_final/tables/delisted_sample_coverage.csv",
+    "rim_extreme_rows_per_split": 10
+  },
+  "preprocessing": {
+    "representations": [
+      "winsorized",
+      "rank"
+    ],
+    "clip_quantiles": [
+      0.01,
+      0.99
+    ],
+    "rank_universe": "신호일 거래 적격 전체 시장별 단면, 변수별 유효 관측, (평균순위 − 0.5)/관측수",
+    "elastic_missing": "확장 표본에서만 fold 학습 중앙값과 표준화",
+    "lightgbm_missing": "확장 표본에서 결측을 그대로 전달"
+  },
+  "elastic_net": {
+    "alpha": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "l1_ratio": [
+      0.1,
+      0.5,
+      0.9,
+      1.0
+    ],
+    "max_iter": 5000
+  },
+  "lightgbm": {
+    "n_estimators": 500,
+    "early_stopping_rounds": 35,
+    "candidates": [
+      {
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_child_samples": 300,
+        "reg_lambda": 5
+      },
+      {
+        "learning_rate": 0.05,
+        "num_leaves": 7,
+        "max_depth": 3,
+        "min_child_samples": 100,
+        "reg_lambda": 1
+      },
+      {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 300,
+        "reg_lambda": 1
+      },
+      {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 100,
+        "reg_lambda": 5
+      }
+    ]
+  },
+  "evaluation": {
+    "min_securities": 20,
+    "newey_west_lags": 2,
+    "bootstrap_block_months": 3,
+    "bootstrap_draws": 4000,
+    "r2_reference": "해당 모델 표본의 학습 실제 수익률 평균",
+    "cv_selection": "동일 가중 월평균 통합 단면 Rank IC, 전체 fold 사용; LightGBM early stopping은 fold의 RMSE",
+    "score_directions": {
+      "low_pbr": 1,
+      "m1": 1,
+      "rim": 1,
+      "turnover": -1,
+      "volatility": -1
+    }
+  },
+  "seed": 42,
+  "threads": 2
+}
