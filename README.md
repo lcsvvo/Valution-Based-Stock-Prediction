@@ -25,7 +25,7 @@
 
 ## Tech Stack
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-333333?style=flat&logo=duckdb&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-333333?style=flat&logo=duckdb&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white) ![LightGBM](https://img.shields.io/badge/LightGBM-287D57?style=flat) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 
 ## Data
 
@@ -74,10 +74,19 @@
 
 ```mermaid
 flowchart LR
-    A["가격, 공시, 상장 이력"] --> B["PIT 정합<br/>월별 패널"]
-    B -->|2014–2021년 학습| C["피어 비교<br/>VQCM 후보"]
-    C -->|2022–2023년 내부 검증| D["순위 모형 비교<br/>5개 전략 확정"]
-    D -->|2024–2026년 독립 평가| E["Rank IC<br/>모의투자"]
+    accTitle: 기업가치평가 연구 흐름
+    accDescr: 월말 패널에서 피어와 모형을 비교하고, 전략을 고정해 독립기간의 순위와 모의투자 성과를 평가.
+
+    A["PIT 월말 패널<br/>재무, 주가, 업종"]
+    B["피어 비교<br/>저PBR, M1–M4"]
+    C["VQCM 모형 비교<br/>Elastic Net, LightGBM"]
+    D["전략 5개 고정<br/>균등 VQM, 가중 VQM 포함"]
+    E["60거래일 Rank IC<br/>1억 원 모의투자"]
+
+    A -->|"2014–2021 학습"| B
+    B --> C
+    C -->|"2022–2023 검증"| D
+    D -->|"2024–2026 독립 평가"| E
 ```
 
 ## Key Results
@@ -98,6 +107,11 @@ flowchart LR
 | 전체 S9, VQM − QM | ΔIC −0.0058, 95% 구간 [−0.0227, +0.0105], Holm p=1.00 | 가치 두 변수의 추가 예측력 미확인 |
 | 할인 기업 공통 후보군, VQM − V | ΔIC +0.0814, 95% 구간 [+0.0451, +0.1151], Holm p=0.00084 | 할인 기업 내 Q와 M을 더했을 때 순위 예측력 개선 |
 | 전체 S9의 선정 종목 | 업종 대비 할인 비율 QM 59.81%, VQM 99.94% | 가치 변수가 할인 기업 선별에 기여 |
+
+<p align="center">
+  <img src="docs/images/rank-ic-intervals.png" alt="전체 S9에서 QM에 가치 지표를 더한 세 사양의 Rank IC 차이. 내부 검증과 독립 평가의 95% 구간이 모두 0을 포함" width="680">
+  <br><sub>STEP 46 전체 S9의 월평균 ΔRank IC와 95% 블록 부트스트랩 구간. 내부 검증 2022–2023년, 독립 평가 2024–2026년.</sub>
+</p>
 
 ### Backtest
 
