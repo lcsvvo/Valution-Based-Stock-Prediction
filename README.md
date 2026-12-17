@@ -1,11 +1,27 @@
-# VALUE QUEST
+# Valution Based Stock Prediction
 
 ## Overview
 
 - 한국 상장주식의 상대가치평가와 향후 60거래일 시장조정수익률 순위를 분석한 팀 연구
 - 실적이 비슷한 기업을 비교하는 방식과 단순 업종 비교의 예측력 검증
 - 업종 대비 할인 기업을 선별한 뒤 기업의 질과 시장 반응을 더했을 때 순위와 모의투자 성과가 개선되는지 평가
-- 원본 Git 기록상 개인 기여는 PIT 분기 이력 복구와 실적 동조성 검증(#121), 상대가치 및 RIM 검증(#119), 월별 VQCM 패널 구축과 검증 참여(#124)
+
+**[VALUE QUEST Streamlit 앱 열기](https://value-quest.streamlit.app/)**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/dashboard-ranking.png" alt="VALUE QUEST 가중치 설정과 기업 평가 화면" width="430"><br>
+      가중치 설정과 기업 평가
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/dashboard-performance.png" alt="VALUE QUEST 전략 성과와 시장 현황 화면" width="430"><br>
+      전략 성과와 시장 현황
+    </td>
+  </tr>
+</table>
+
+기업명을 가린 실제 서비스 화면
 
 ## Tech Stack
 
@@ -27,7 +43,7 @@
 | [KRX 정보데이터시스템](https://data.krx.co.kr/), [KIND](https://kind.krx.co.kr/) | PBR, 가격, 시장지수, 업종, 상장 이력, 기업행사, 출처별 이용조건 적용 |
 | [한국은행 ECOS](https://ecos.bok.or.kr/) | 잔여이익모형(RIM) 비교용 국고채 10년물 수익률 |
 
-- 자료별 이용조건과 재배포 권리를 고려해 실제 데이터, 종목별 예측, 편입, 거래 결과, 학습 객체, 앱 스냅샷 비공개
+- 자료별 이용조건과 재배포 권리를 고려해 원본 데이터 파일, 종목별 예측 및 거래 데이터 파일, 학습 객체, 앱 스냅샷 비공개
 
 ## Research Design
 
@@ -115,4 +131,3 @@ flowchart LR
 ```
 
 - 분석과 앱 실행 방법과 승인된 데이터 배치 조건은 [재현 안내](docs/reproduction.md) 참고
-- 앱에서 연구 가중치와 사용자 가중치에 따른 순위, 요소별 기여도, 고정 전략 비교 제공. [VALUE QUEST 앱](https://value-quest.streamlit.app/)
