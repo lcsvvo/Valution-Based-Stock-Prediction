@@ -100,11 +100,6 @@ flowchart LR
 
 - Rank IC는 월말 점수 순위와 이후 60거래일 시장조정수익률 순위의 월별 Spearman 상관 평균
 - 변수 균등 VQM의 독립 평가 Rank IC **0.1251**, 유효 31개월
-<p align="center">
-  <img src="docs/images/oos-rank-ic-comparison.png" alt="공통 S9에서 저PBR, 저변동성, 균등 VQM, 가중 VQM의 내부 검증과 독립 평가 Rank IC 비교. 독립 평가에서 균등 VQM의 값이 가장 높음" width="680">
-  <br><sub>공통 표본 S9의 월평균 Rank IC. 내부 검증 2022–2023년, 독립 평가 2024–2026년.</sub>
-</p>
-
 - 동일 기간 사후 비교의 95% 구간은 3개월 블록 부트스트랩, p값은 Holm 보정 적용
 
 | 비교 | 결과 | 해석 |
@@ -123,6 +118,11 @@ flowchart LR
 
 - 두 비용 조건에서 VQM은 고정 전략 5개 중 누적수익률 1위, KOSPI 가격지수 수익률에는 미달
 - 편도 0.15%의 전체 S9 사후 비교에서 VQM − QM 월 순수익률은 +0.90%p, 95% 구간 [−0.48, +3.02]%p, Holm p=0.88
+
+<p align="center">
+  <img src="docs/images/backtest-strategy-comparison.png" alt="모의투자 전략 5개의 최종 평가자산과 비용 반영 누적수익률 비교. 변수 균등 VQM의 누적수익률이 73.6%로 가장 높음" width="680">
+  <br><sub>2024년 2월–2026년 11월, 편도 거래비용 0.15%. A 저PBR, B 저변동성, C 균등 VQM, D 가중 VQM, E 저변동성 집단 내 VM.</sub>
+</p>
 
 ## Limitations
 
