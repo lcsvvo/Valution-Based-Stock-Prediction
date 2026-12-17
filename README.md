@@ -116,11 +116,6 @@ flowchart LR
 - 편도 0.15%의 전체 S9 사후 비교에서 VQM − QM 월 순수익률은 +0.90%p, 95% 구간 [−0.48, +3.02]%p, Holm p=0.88
 - 결과 근거는 발표 대본 및 원본 STEP 39, STEP 41–47 실행 기록. 비용 정정은 원본 #144, #146에 해당
 
-<p align="center">
-  <img src="docs/images/backtest-strategy-comparison.png" alt="편도 거래비용 0.15%에서 고정 전략 5개의 최종 자산과 누적수익률. 변수 균등 VQM의 순누적수익률이 가장 높음" width="680">
-  <br><sub>STEP 45, 2024년 2월–2026년 11월, 편도 비용 0.15%. A 저PBR, B 저변동성, C 변수 균등 VQM, D 가중 VQM, E 저변동성 집단 내 VM.</sub>
-</p>
-
 ## Limitations
 
 - 공통 표본 S9는 최종 VQM에 쓰지 않는 현금흐름 변수까지 완전관측을 요구하므로 결과의 일반화에 제약
