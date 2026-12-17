@@ -7,6 +7,23 @@
 - 업종 대비 할인 기업을 선별한 뒤 기업의 질과 시장 반응을 더했을 때 순위와 모의투자 성과가 개선되는지 평가
 - 원본 Git 기록상 개인 기여는 PIT 분기 이력 복구와 실적 동조성 검증(#121), 상대가치 및 RIM 검증(#119), 월별 VQCM 패널 구축과 검증 참여(#124)
 
+**[VALUE QUEST Streamlit 앱 열기](https://value-quest.streamlit.app/)**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/dashboard-ranking.png" alt="VALUE QUEST 가중치 설정과 기업 평가 화면" width="430"><br>
+      가중치 설정과 기업 평가
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/dashboard-performance.png" alt="VALUE QUEST 전략 성과와 시장 현황 화면" width="430"><br>
+      전략 성과와 시장 현황
+    </td>
+  </tr>
+</table>
+
+기업별 평가값과 시세를 가린 공개 미리보기
+
 ## Tech Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-333333?style=flat&logo=duckdb&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
@@ -115,4 +132,3 @@ flowchart LR
 ```
 
 - 분석과 앱 실행 방법과 승인된 데이터 배치 조건은 [재현 안내](docs/reproduction.md) 참고
-- 앱에서 연구 가중치와 사용자 가중치에 따른 순위, 요소별 기여도, 고정 전략 비교 제공. [VALUE QUEST 앱](https://value-quest.streamlit.app/)
