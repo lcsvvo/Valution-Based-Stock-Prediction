@@ -277,7 +277,7 @@ def strength_summary(company):
 def score_table(company):
     parts = ['<div class="factor-table"><div class="factor-head factor-grid">'
              '<span>평가 요소</span><span>요소별 상대적 위치</span><span>가중치</span>'
-             f'<span title="{CONTRIBUTION_HINT}">가중치 반영 기여도</span></div>']
+             f'<span title="{CONTRIBUTION_HINT}">기여도</span></div>']
     contributions = display_contributions(company)
     actual = company.get("metrics", {})
     best = max((value for value in company["contributions"] if value is not None), default=0)
