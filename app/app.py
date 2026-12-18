@@ -9,7 +9,7 @@ import requests
 import streamlit as st
 from PIL import Image, ImageDraw
 
-from data_source import assessment_date, load_snapshot, snapshot_revision
+from data_source import assessment_date, load_mascot, load_snapshot, snapshot_revision
 from market_snapshot import SOURCE_HOMES, fetch_market_snapshot
 from news import fetch_naver_news, fetch_news, select_news
 from settings import gemini_settings, naver_settings
@@ -105,9 +105,14 @@ def naver_company_feed(name, code, search_name, _client_id, _client_secret):
 
 api_key, model = gemini_settings()
 naver_id, naver_secret = naver_settings()
+main_avatar = load_mascot("main_muhan.png")
+ai_avatar = load_mascot("ai_muhan.png")
 with st.container(key="dashboard_header", gap="small"):
-    st.html('<div class="brand"><b>VALUE QUEST</b>'
-            '<span class="brand-tagline">데이터 기반 기업가치 평가 서비스</span></div>')
+    with st.container(horizontal=True, vertical_alignment="center", gap="small", key="brand_header"):
+        if main_avatar:
+            st.image(main_avatar, width=105)
+        st.html('<div class="brand"><b>VALUE QUEST</b>'
+                '<span class="brand-tagline">데이터 기반 기업가치 평가 서비스</span></div>', width="content")
     with st.container(key="dashboard_heading"):
         title, date_label = st.columns([3, 1], vertical_alignment="bottom")
         title.title("무한이의 기업가치 분석", anchor=False)
@@ -614,13 +619,19 @@ def send_question(question=None):
 
 
 with st.container(key="chat_launcher"):
-    chat = st.popover("무한이에게 질문하기", key="muhan_chat", on_change="rerun")
+    chat = st.popover("무한이에게 질문하기", icon=":material/support_agent:",
+                      key="muhan_chat", on_change="rerun")
+    if ai_avatar:
+        with st.container(key="launcher_avatar", gap=None):
+            st.image(ai_avatar, width=56)
     if chat.open:
         with chat, st.container(key="muhan_panel"):
             with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center",
                               gap="xsmall", wrap=False, key="muhan_header"):
                 with st.container(horizontal=True, vertical_alignment="center", width="content",
                                   gap="xsmall", wrap=False, key="muhan_identity"):
+                    if ai_avatar:
+                        st.image(ai_avatar, width=40)
                     st.html('<div class="muhan-brand"><strong>무한이 AI</strong>'
                             '<span>기업가치 분석 도우미</span></div>')
                 with st.container(horizontal=True, vertical_alignment="center", gap=None,
@@ -647,7 +658,7 @@ with st.container(key="chat_launcher"):
                             answer = "\n".join(line for line in answer.splitlines() if not line.startswith("STEP ")).rstrip()
                         with st.chat_message("user"):
                             st.markdown(query)
-                        with st.chat_message("assistant"):
+                        with st.chat_message("assistant", avatar=ai_avatar):
                             st.markdown(answer)
             else:
                 with st.container(key="muhan_welcome"):
